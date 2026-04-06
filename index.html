@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Label Layout Optimizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="panel">
+        <h1>Label Layout Optimizer</h1>
+        <p>
+          Enter printable area and label requirements. The app finds a high-utilization arrangement
+          that tries to place all labels, minimize waste, and use the page efficiently.
+        </p>
+
+        <div class="group">
+          <h2>Printable Area (mm)</h2>
+          <div class="grid-two">
+            <label>
+              Width
+              <input id="pageWidth" type="number" min="1" step="0.1" value="210" />
+            </label>
+            <label>
+              Height
+              <input id="pageHeight" type="number" min="1" step="0.1" value="297" />
+            </label>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-header">
+            <h2>Label Requirements</h2>
+            <button id="addRowBtn" type="button">+ Add Label Type</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Width (mm)</th>
+                <th>Height (mm)</th>
+                <th>Quantity</th>
+                <th>Rotate</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="labelsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button id="optimizeBtn" type="button" class="primary">Optimize Layout</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+
+        <div id="summary" class="summary"></div>
+      </section>
+
+      <section class="preview-panel">
+        <h2>Page Preview</h2>
+        <div id="previewWrap" class="preview-wrap">
+          <div id="preview" class="preview"></div>
+        </div>
+        <div id="legend" class="legend"></div>
+      </section>
+    </main>
+
+    <template id="rowTemplate">
+      <tr>
+        <td><input class="name" type="text" placeholder="Label A" /></td>
+        <td><input class="w" type="number" min="1" step="0.1" value="50" /></td>
+        <td><input class="h" type="number" min="1" step="0.1" value="30" /></td>
+        <td><input class="q" type="number" min="1" step="1" value="10" /></td>
+        <td>
+          <select class="r">
+            <option value="yes" selected>Yes</option>
+            <option value="no">No</option>
+          </select>
+        </td>
+        <td><button type="button" class="remove">✕</button></td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
